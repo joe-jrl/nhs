@@ -1,0 +1,785 @@
+{
+  "$schema": "https://example.org/schemas/requirements/requirements-capability-model-unified.v2.0.5.schema.json",
+  "frameworks": {
+    "anchor": "NHS_CONSTITUTION_ENGLAND",
+    "scope": [
+      {
+        "id": "NHS_CONSTITUTION_ENGLAND",
+        "name": "NHS Constitution for England",
+        "version": "2021",
+        "role": "dominant_structural_and_language_anchor",
+        "scope_note": "Provides the overarching patient rights framework and thematic structure for patient entitlements in NHS care.",
+        "structure_mapping": {
+          "capability": "Principles and Rights",
+          "high_level_requirement": "Rights",
+          "detailed_requirement": "none"
+        }
+      },
+      {
+        "id": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+        "name": "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014",
+        "version": "2014",
+        "role": "regulatory_depth_input",
+        "scope_note": "Provides legally enforceable requirements relating to care quality, safety, governance, and transparency.",
+        "structure_mapping": {
+          "capability": "Part 3 Fundamental Standards",
+          "high_level_requirement": "Regulations",
+          "detailed_requirement": "none"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "CAP_SAFETY",
+      "name": "Safety and Risk Management",
+      "description": "Ensuring patient safety through identification, assessment, and mitigation of risks.",
+      "high_level_requirements": [
+        {
+          "id": "REQ_SAFE_CARE",
+          "name": "Right to Safe Care",
+          "description": "Patients must receive care and treatment that is provided in a safe way, with reasonably foreseeable risks identified, assessed, and mitigated.",
+          "mappings": [
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 12",
+              "requirement": "Care and treatment must be provided in a safe way and risks must be assessed and mitigated.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.95,
+                "rationale": "Explicit statutory requirement covering risk assessment and mitigation."
+              }
+            },
+            {
+              "framework": "NHS_CONSTITUTION_ENGLAND",
+              "reference": "Patient Rights",
+              "requirement": "Patients have the right to receive safe and effective care.",
+              "classification": {
+                "value": "supporting",
+                "confidence": 0.9,
+                "rationale": "Defines the overarching right to safety but not the operational requirement."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_SAFE_RISK_ASSESSMENT",
+              "name": "Risks Must Be Identified and Assessed",
+              "description": "Patients must have all reasonably foreseeable risks to their health and safety identified and assessed in relation to the care and treatment provided.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(a)",
+                  "requirement": "Assessing the risks to the health and safety of service users of receiving the care or treatment.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement to assess risks arising from care and treatment."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_SAFE_RISK_MITIGATION",
+              "name": "Risks Must Be Mitigated",
+              "description": "Patients must have identified risks reduced or controlled through all reasonably practicable measures.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(b)",
+                  "requirement": "Doing all that is reasonably practicable to mitigate any such risks.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit duty to mitigate identified risks."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_SAFE_COMPETENT_STAFF",
+              "name": "Care Must Be Delivered Safely by Competent Staff",
+              "description": "Patients must receive care from staff who are suitably qualified, competent, skilled, and experienced to deliver safe care.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(c)",
+                  "requirement": "Ensuring that persons providing care or treatment to service users have the qualifications, competence, skills and experience to do so safely.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.96,
+                    "rationale": "Explicit staffing competence requirement linked to safe delivery of care."
+                  }
+                },
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to be treated with a professional standard of care, by appropriately qualified and experienced staff.",
+                  "classification": {
+                    "value": "supporting",
+                    "confidence": 0.9,
+                    "rationale": "Supports the patient-facing framing of competent and professional care."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_SAFE_MEDICINES",
+              "name": "Medicines Must Be Managed Safely",
+              "description": "Patients must have any medicines involved in their care handled, prescribed, administered, and monitored safely.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(f)-(g)",
+                  "requirement": "Where equipment or medicines are supplied by the service provider, ensuring that there are sufficient quantities of these to ensure the safety of service users and to meet their needs and ensuring the proper and safe management of medicines.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.95,
+                    "rationale": "Explicit duty covering safe medicines management."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_SAFE_INFECTION_CONTROL",
+              "name": "Infection Risks Must Be Prevented and Controlled",
+              "description": "Patients must be protected from infection risks through appropriate prevention, detection, and control measures.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(h)",
+                  "requirement": "Assessing the risk of, and preventing, detecting and controlling the spread of, infections, including those that are healthcare associated.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit infection prevention and control requirement."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_SAFE_SHARED_TRANSFERRED_CARE",
+              "name": "Care Must Be Safely Coordinated When Shared or Transferred",
+              "description": "Patients must have their care safely coordinated where responsibility is shared or transferred, ensuring continuity and protection from harm.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 12(2)(i)",
+                  "requirement": "Where responsibility for the care and treatment of service users is shared with, or transferred to, other persons, working with such persons, service users, and other appropriate persons to ensure that timely care planning takes place to ensure the health, safety and welfare of the service users.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.95,
+                    "rationale": "Explicit requirement for safe coordination when care responsibility is shared or transferred."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAP_CLINICAL_APPROPRIATENESS",
+      "name": "Clinical Appropriateness and Assessment",
+      "description": "Ensuring patients receive appropriate, individualised assessment and diagnosis.",
+      "high_level_requirements": [
+        {
+          "id": "REQ_APPROPRIATE_ASSESSMENT",
+          "name": "Right to Appropriate and Individualised Care",
+          "description": "Patients must receive care and treatment that is appropriate to their individual needs and condition, based on proper assessment, and reflecting clinically justified decisions about diagnosis, treatment, and care planning.",
+          "mappings": [
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 9",
+              "requirement": "Care and treatment must be appropriate and meet the needs of the service user.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.93,
+                "rationale": "Directly establishes requirement for appropriate, individualised care."
+              }
+            },
+            {
+              "framework": "NHS_CONSTITUTION_ENGLAND",
+              "reference": "Patient Rights",
+              "requirement": "Patients have the right to be involved in decisions and receive appropriate care.",
+              "classification": {
+                "value": "supporting",
+                "confidence": 0.85,
+                "rationale": "Supports individualised care but does not itself specify the full operational duty."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_APPROPRIATE_NEEDS_ASSESSMENT",
+              "name": "Needs Must Be Properly Assessed",
+              "description": "Patients must have their needs assessed in a comprehensive and clinically appropriate manner as the basis for care and treatment decisions.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(1)(a)",
+                  "requirement": "The care and treatment of service users must be appropriate, meet their needs and reflect their preferences. Appropriate care and treatment includes an assessment of the needs and preferences for care and treatment of the service user.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.95,
+                    "rationale": "Expressly requires assessment of needs as part of appropriate care."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_APPROPRIATE_INDIVIDUALISED_CARE",
+              "name": "Care Must Be Appropriate to the Individual",
+              "description": "Patients must receive care and treatment that is appropriate to their individual needs and condition.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(1)",
+                  "requirement": "The care and treatment of service users must be appropriate, meet their needs and reflect their preferences.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.96,
+                    "rationale": "Core statutory duty requiring care to be appropriate to the individual."
+                  }
+                },
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to receive care and treatment that is appropriate to them and meets their needs.",
+                  "classification": {
+                    "value": "supporting",
+                    "confidence": 0.85,
+                    "rationale": "Supports the patient-facing expression of individualised care."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_APPROPRIATE_CLINICAL_DECISIONS",
+              "name": "Care Must Reflect Clinically Justified Decisions",
+              "description": "Patients must receive care based on clinically justified decisions about diagnosis and treatment that are appropriate to their condition.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9",
+                  "requirement": "Care and treatment must be appropriate and meet the needs of the service user.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.84,
+                    "rationale": "Clinical decision-making is a justified synthesis of the operational effect of appropriate and individualised care."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_APPROPRIATE_CARE_PLANNING",
+              "name": "Care Must Be Properly Planned",
+              "description": "Patients must have care and treatment that is planned in a way that is appropriate to their needs and condition.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(3)(b)",
+                  "requirement": "Designing care or treatment with a view to achieving service users’ preferences and ensuring their needs are met.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.92,
+                    "rationale": "Expressly supports planning of care in a way that meets individual needs."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_APPROPRIATE_CARE_REVIEW",
+              "name": "Care Must Be Reviewed and Updated",
+              "description": "Patients must have their care and treatment reviewed and revised where necessary to ensure it remains appropriate to their needs and condition.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(3)(c)",
+                  "requirement": "Making reasonable adjustments to enable service users to receive their care or treatment and reviewing and revising care plans where necessary.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.93,
+                    "rationale": "Expressly requires review and revision where needed."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_APPROPRIATE_PREFERENCES_CLINICAL",
+              "name": "Care Must Reflect Patient Needs and Preferences",
+              "description": "Patients must have care that reflects their needs and preferences where these are relevant to clinically appropriate decision-making.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(1) and 9(3)(a)",
+                  "requirement": "The care and treatment of service users must reflect their preferences and include enabling and supporting the relevant person to understand the care or treatment choices available to the service user and to discuss, with a competent health care professional or other competent person, the balance of risks and benefits involved in any particular course of treatment.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.9,
+                    "rationale": "Expressly requires care to reflect preferences while remaining tied to clinically appropriate care."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAP_GOVERNANCE_RECORDS",
+      "name": "Governance and Records Integrity",
+      "description": "Ensuring accurate, complete, and reliable records and effective organisational oversight.",
+      "high_level_requirements": [
+        {
+          "id": "REQ_RECORDS_ACCURACY",
+          "name": "Right to Accurate Records",
+          "description": "Patients must have their care supported by accurate, complete, and consistent records.",
+          "mappings": [
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 17",
+              "requirement": "Providers must maintain accurate, complete and contemporaneous records.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.96,
+                "rationale": "Explicit governance requirement for record accuracy."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_RECORDS_ACCURATE",
+              "name": "Records Must Be Accurate",
+              "description": "Patients must have records that accurately reflect the care and treatment they have received.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17(2)(c)",
+                  "requirement": "Maintaining securely an accurate, complete and contemporaneous record in respect of each service user.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement that service-user records be accurate."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_RECORDS_COMPLETE",
+              "name": "Records Must Be Complete",
+              "description": "Patients must have records that are complete and contain all relevant information necessary to support their care.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17(2)(c)",
+                  "requirement": "Maintaining securely an accurate, complete and contemporaneous record in respect of each service user.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement that service-user records be complete."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_RECORDS_CONTEMPORANEOUS",
+              "name": "Records Must Be Contemporaneous",
+              "description": "Patients must have records that are created and updated at the time care is delivered or as soon as reasonably practicable.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17(2)(c)",
+                  "requirement": "Maintaining securely an accurate, complete and contemporaneous record in respect of each service user.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement that records be contemporaneous."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_RECORDS_CONTINUITY_SUPPORT",
+              "name": "Records Must Support Continuity of Care",
+              "description": "Patients must have records maintained in a way that supports safe and consistent care across services and providers.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17",
+                  "requirement": "Systems or processes must enable providers to assess, monitor and improve the quality and safety of services and to maintain accurate, complete and contemporaneous records.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.82,
+                    "rationale": "Continuity of care is a justified synthesis of the operational purpose of maintaining reliable records."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "REQ_COORDINATED_CARE",
+          "name": "Right to Organised and Accountable Care Coordination",
+          "description": "Patients must receive care that is supported by clear organisational responsibility and coordination mechanisms, ensuring accountability and continuity across services.",
+          "mappings": [
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 17",
+              "requirement": "Systems must ensure effective oversight and coordination of care.",
+              "classification": {
+                "value": "derived",
+                "confidence": 0.85,
+                "rationale": "Coordination is a justified inference from governance, oversight, and quality-management system requirements."
+              }
+            },
+            {
+              "framework": "NHS_CONSTITUTION_ENGLAND",
+              "reference": "Principles",
+              "requirement": "The NHS works across organisational boundaries and puts patients at the centre of care.",
+              "classification": {
+                "value": "supporting",
+                "confidence": 0.88,
+                "rationale": "Supports the patient-facing expectation of coordinated and accountable care."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_GOVERNANCE_OVERSIGHT",
+              "name": "Governance Systems Must Support Oversight",
+              "description": "Patients must receive care within systems that ensure effective oversight of care delivery and organisational accountability.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17(1) and 17(2)(a)",
+                  "requirement": "Systems or processes must be established and operated effectively to ensure compliance and to assess, monitor and improve the quality and safety of the services provided.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.93,
+                    "rationale": "Expressly requires effective governance systems, oversight, and improvement."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_GOVERNANCE_CLEAR_RESPONSIBILITY",
+              "name": "Responsibilities Must Be Clearly Defined",
+              "description": "Patients must receive care where responsibility for care delivery is clearly defined and understood within the organisation.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17",
+                  "requirement": "Systems or processes must be established and operated effectively to enable good governance and compliance with fundamental standards.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.82,
+                    "rationale": "Clear responsibility is a justified synthesis of the operational effect of effective governance systems."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_GOVERNANCE_COORDINATED_SERVICES",
+              "name": "Care Must Be Coordinated Across Services",
+              "description": "Patients must receive care that is coordinated across services and providers to ensure continuity and accountability.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17",
+                  "requirement": "Systems or processes must support effective governance, oversight, and quality management of services.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.81,
+                    "rationale": "Cross-service coordination is a justified synthesis of the governance structures needed to manage care across organisational boundaries."
+                  }
+                },
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Principles",
+                  "requirement": "The NHS works across organisational boundaries and in partnership with other organisations in the interests of patients, local communities and the wider population.",
+                  "classification": {
+                    "value": "supporting",
+                    "confidence": 0.88,
+                    "rationale": "Supports the rights-oriented framing of coordinated care across services."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_GOVERNANCE_CONTINUITY_SYSTEMS",
+              "name": "Systems Must Support Continuity of Care",
+              "description": "Patients must receive care supported by systems that ensure continuity when care is delivered across multiple services or organisations.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 17",
+                  "requirement": "Systems or processes must be established and operated effectively to ensure compliance and to assess, monitor and improve service quality and safety.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.8,
+                    "rationale": "Continuity across services is a justified inference from the operational effect of effective governance systems."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAP_TRANSPARENCY",
+      "name": "Transparency and Patient Involvement",
+      "description": "Ensuring patients are informed, involved, and treated with honesty and openness.",
+      "high_level_requirements": [
+        {
+          "id": "REQ_PATIENT_INFORMATION",
+          "name": "Right to Be Informed",
+          "description": "Patients must be provided with clear, accurate, and understandable information about their condition, care, and treatment.",
+          "mappings": [
+            {
+              "framework": "NHS_CONSTITUTION_ENGLAND",
+              "reference": "Patient Rights",
+              "requirement": "Patients have the right to be given information about tests and treatment options available to them, what they involve and their risks and benefits.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.95,
+                "rationale": "Explicit patient right to receive information about care and treatment."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_INFO_CLEAR_UNDERSTANDABLE",
+              "name": "Patients Must Receive Clear and Understandable Information",
+              "description": "Patients must be provided with information in a way that is clear, accessible, and understandable to support their awareness of their care and treatment.",
+              "mappings": [
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to be given information in a way they can understand to enable them to participate fully in decisions about their care.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.94,
+                    "rationale": "Directly supports clarity and understandability of information."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_INFO_ACCURATE_COMPLETE",
+              "name": "Patients Must Receive Accurate and Complete Information",
+              "description": "Patients must be provided with accurate and sufficiently complete information about their condition, care, and treatment.",
+              "mappings": [
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to information about their condition and treatment, including the risks and benefits of options available.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.93,
+                    "rationale": "Directly supports accurate and sufficiently complete information provision."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_INFO_TIMELY",
+              "name": "Information Must Be Provided in a Timely Manner",
+              "description": "Patients must receive information at the time it is needed to understand and engage with their care and treatment.",
+              "mappings": [
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to information to enable them to participate fully in decisions about their care.",
+                  "classification": {
+                    "value": "supporting",
+                    "confidence": 0.82,
+                    "rationale": "Timeliness is implied by the practical need for information to support participation in care decisions."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "REQ_PATIENT_DECISION_INVOLVEMENT",
+          "name": "Right to Be Involved in Decisions",
+          "description": "Patients must be involved in decisions about their care and treatment, with their preferences and views taken into account.",
+          "mappings": [
+            {
+              "framework": "NHS_CONSTITUTION_ENGLAND",
+              "reference": "Patient Rights",
+              "requirement": "Patients have the right to be involved in discussions and decisions about their health and care.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.95,
+                "rationale": "Explicit patient right to be involved in decisions."
+              }
+            },
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 9",
+              "requirement": "Care must reflect the service user’s preferences and involve them in decisions.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.9,
+                "rationale": "Direct requirement for involvement in care decisions."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_INVOLVE_PARTICIPATE",
+              "name": "Patients Must Be Enabled to Participate in Decisions",
+              "description": "Patients must be given the opportunity to participate in decisions about their care and treatment.",
+              "mappings": [
+                {
+                  "framework": "NHS_CONSTITUTION_ENGLAND",
+                  "reference": "Patient Rights",
+                  "requirement": "Patients have the right to be involved in discussions and decisions about their health and care.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.95,
+                    "rationale": "Explicit right of participation in decisions."
+                  }
+                },
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(3)(a)",
+                  "requirement": "Enabling and supporting the relevant person to understand the care or treatment choices available to the service user and to discuss, with a competent health care professional or other competent person, the balance of risks and benefits involved in any particular course of treatment.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.93,
+                    "rationale": "Expressly requires active support for patient participation in care choices."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_INVOLVE_PREFERENCES_ACCOUNTED",
+              "name": "Patient Preferences Must Be Taken Into Account",
+              "description": "Patients must have their preferences and views taken into account when decisions about their care and treatment are made.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9(1) and 9(3)(a)",
+                  "requirement": "The care and treatment of service users must reflect their preferences and include enabling and supporting them to understand treatment choices and discuss risks and benefits.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.94,
+                    "rationale": "Expressly requires preferences to be reflected in care and treatment."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_INVOLVE_NEEDS_VALUES",
+              "name": "Decisions Must Reflect Individual Needs and Values",
+              "description": "Patients must have decisions about their care that reflect their individual needs, values, and circumstances where clinically appropriate.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 9",
+                  "requirement": "Care and treatment must be appropriate, meet needs, and reflect preferences.",
+                  "classification": {
+                    "value": "derived",
+                    "confidence": 0.84,
+                    "rationale": "This is a justified synthesis of the operational effect of appropriate care that reflects needs and preferences."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "REQ_CANDOUR",
+          "name": "Right to Openness and Candour",
+          "description": "Patients must be informed openly and honestly when things go wrong with their care, including the provision of truthful, timely, and complete information about incidents and their consequences.",
+          "mappings": [
+            {
+              "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+              "reference": "Regulation 20",
+              "requirement": "Providers must act in an open and transparent way with service users in relation to care and treatment provided, including when a notifiable safety incident occurs.",
+              "classification": {
+                "value": "direct",
+                "confidence": 0.97,
+                "rationale": "Explicit statutory duty of candour."
+              }
+            }
+          ],
+          "detailed_requirements": [
+            {
+              "id": "DR_CANDOUR_INFORM_WHEN_WRONG",
+              "name": "Patients Must Be Informed When Things Go Wrong",
+              "description": "Patients must be informed when a notifiable safety incident has occurred in relation to their care.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 20",
+                  "requirement": "The registered person must notify the relevant person that the incident has occurred.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement to notify the patient or relevant person when a notifiable safety incident occurs."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_CANDOUR_TRUTHFUL_COMPLETE",
+              "name": "Information About Incidents Must Be Truthful and Complete",
+              "description": "Patients must be provided with truthful, complete, and accurate information about incidents affecting their care.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 20",
+                  "requirement": "The registered person must provide an account, which to the best of the registered person’s knowledge is true, of all the facts the registered person knows about the incident as at the date of the notification.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit requirement for truthful factual disclosure."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_CANDOUR_PROMPTLY",
+              "name": "Information About Incidents Must Be Provided Promptly",
+              "description": "Patients must be informed about incidents in a timely manner after they are identified.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 20",
+                  "requirement": "The registered person must notify the relevant person as soon as reasonably practicable after becoming aware that a notifiable safety incident has occurred.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.97,
+                    "rationale": "Explicit timeliness requirement for incident disclosure."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DR_CANDOUR_FOLLOW_UP_SUPPORT",
+              "name": "Patients Must Receive Appropriate Follow-Up After Incidents",
+              "description": "Patients must receive appropriate support, explanation, and follow-up after an incident affecting their care.",
+              "mappings": [
+                {
+                  "framework": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+                  "reference": "Regulation 20",
+                  "requirement": "The registered person must provide reasonable support to the relevant person in relation to the incident, including when giving notification, and offer an apology.",
+                  "classification": {
+                    "value": "direct",
+                    "confidence": 0.95,
+                    "rationale": "Explicit duty to provide support and follow-up in connection with the incident."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

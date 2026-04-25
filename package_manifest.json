@@ -1,0 +1,55 @@
+{
+  "manifest_type": "package_manifest",
+  "package_id": "nhs",
+  "package_name": "NHS",
+  "version": "1.0.0",
+  "description": "Package manifest for the NHS regulatory obligations and patient rights repository.",
+  "source": {
+    "repo": "local/nhs",
+    "ref": "main",
+    "path": "."
+  },
+  "artifacts": [
+    {
+      "artifact_id": "package_manifest",
+      "version": "1.0.0",
+      "description": "Connector-friendly manifest for the NHS package.",
+      "relative_path": "package_manifest.json"
+    },
+    {
+      "artifact_id": "gitignore",
+      "description": "Git ignore rules excluding sensitive inputs and repeatable generated outputs from version control.",
+      "relative_path": ".gitignore"
+    },
+    {
+      "artifact_id": "bhf_campaign_data",
+      "description": "JSON source data for the BHF campaign artefact held in the package.",
+      "relative_path": "data/bhf_campaign_v1.json"
+    },
+    {
+      "artifact_id": "capability_model",
+      "description": "Unified JSON capability model covering NHS regulatory obligations and patient rights.",
+      "relative_path": "data/capability_model.json"
+    },
+    {
+      "artifact_id": "framework_anchoring_context",
+      "description": "JSON anchoring context describing how the package relates to its governing frameworks.",
+      "relative_path": "frameworks/framework_anchonring_context.json"
+    },
+    {
+      "artifact_id": "framework_scope",
+      "description": "JSON definition of the framework scope used by the package.",
+      "relative_path": "frameworks/framework_scope.json"
+    },
+    {
+      "artifact_id": "case_history_data_dictionary",
+      "description": "Data dictionary describing the case history schema used by the package.",
+      "relative_path": "schema/case_history_data_dictionary.json"
+    },
+    {
+      "artifact_id": "case_history_schema",
+      "description": "JSON schema defining the structure of case history data used by the package.",
+      "relative_path": "schema/case_history_schema.json"
+    }
+  ]
+}

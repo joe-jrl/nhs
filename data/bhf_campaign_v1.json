@@ -1,0 +1,124 @@
+{
+  "organization": "British Heart Foundation",
+  "focus": "Cardiovascular and stroke prevention, awareness, research, and policy influence",
+  "campaign_areas": [
+    {
+      "id": "women_cardiovascular_inequality",
+      "title": "Women’s Cardiovascular Health Inequality",
+      "focus": [
+        "Address underdiagnosis and misdiagnosis in women",
+        "Challenge dismissal of symptoms (e.g. stress/anxiety attribution)",
+        "Improve outcomes through equitable care"
+      ],
+      "policy_influence": [
+        "Increase sex-specific research funding",
+        "Improve representation of women in clinical trials",
+        "Update clinical guidelines to reflect sex-based differences"
+      ]
+    },
+    {
+      "id": "early_detection_prevention",
+      "title": "Early Detection and Prevention",
+      "focus": [
+        "Shift from reactive treatment to proactive prevention",
+        "Identify cardiovascular risk earlier"
+      ],
+      "policy_influence": [
+        "Expand NHS Health Checks",
+        "Increase community-based screening",
+        "Embed prevention pathways in primary care"
+      ]
+    },
+    {
+      "id": "hypertension_awareness",
+      "title": "Hypertension Awareness and Control",
+      "focus": [
+        "Raise awareness of high blood pressure as a key stroke risk factor",
+        "Promote routine monitoring and early intervention"
+      ],
+      "policy_influence": [
+        "Increase access to blood pressure checks",
+        "Integrate hypertension management into NHS pathways",
+        "Prioritise national blood pressure control targets"
+      ]
+    },
+    {
+      "id": "cholesterol_management",
+      "title": "Cholesterol Detection and Management",
+      "focus": [
+        "Raise awareness of cholesterol as a modifiable risk factor",
+        "Encourage early testing and treatment"
+      ],
+      "policy_influence": [
+        "Expand cholesterol screening programmes",
+        "Promote early pharmacological and lifestyle intervention",
+        "Support national lipid management strategies"
+      ]
+    },
+    {
+      "id": "vascular_stroke_prevention",
+      "title": "Vascular Disease and Stroke Prevention",
+      "focus": [
+        "Increase awareness that stroke is preventable",
+        "Highlight both common and less visible vascular risks"
+      ],
+      "policy_influence": [
+        "Support stroke prevention programmes",
+        "Fund research into vascular causes of stroke",
+        "Improve pathways linking risk detection to intervention"
+      ]
+    },
+    {
+      "id": "hidden_risk_awareness",
+      "title": "Hidden and Non-Traditional Risk Awareness",
+      "focus": [
+        "Raise awareness of atypical and under-recognised cardiovascular risks",
+        "Address gaps in standard risk models"
+      ],
+      "policy_influence": [
+        "Promote broader clinical awareness of non-standard risk factors",
+        "Improve diagnostic pathways",
+        "Support research into under-recognised conditions"
+      ]
+    },
+    {
+      "id": "diagnostic_delay_misdiagnosis",
+      "title": "Reducing Diagnostic Delay and Misdiagnosis",
+      "focus": [
+        "Highlight patient journeys involving delayed or missed diagnoses",
+        "Improve recognition and escalation of symptoms"
+      ],
+      "policy_influence": [
+        "Strengthen diagnostic pathways",
+        "Increase clinical accountability",
+        "Promote system-level learning from missed diagnoses"
+      ]
+    },
+    {
+      "id": "research_evidence",
+      "title": "Research and Evidence Generation",
+      "focus": [
+        "Fund research into cardiovascular and vascular disease",
+        "Improve understanding of stroke causation and risk"
+      ],
+      "policy_influence": [
+        "Shape national research priorities",
+        "Translate research into clinical guidelines",
+        "Support evidence-based NHS practice"
+      ]
+    },
+    {
+      "id": "system_level_policy",
+      "title": "System-Level Prevention and Policy Influence",
+      "focus": [
+        "Position cardiovascular disease as a major public health priority",
+        "Promote long-term prevention strategies"
+      ],
+      "policy_influence": [
+        "Influence government and NHS policy",
+        "Advocate for prevention-focused funding",
+        "Reduce reliance on acute care through early intervention"
+      ]
+    }
+  ]
+}

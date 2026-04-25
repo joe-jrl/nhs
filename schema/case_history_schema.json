@@ -1,0 +1,184 @@
+{
+  "$schema": "https://example.org/schemas/patient-case-history/patient-case-history.v0.2.schema.json",
+  "title": "Patient Case History",
+  "type": "object",
+  "required": ["case_history_id", "sequence"],
+  "properties": {
+    "case_history_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "default": "0.2"
+    },
+    "case_title": {
+      "type": "string"
+    },
+    "patient": {
+      "type": "object",
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "patient_reference": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "case_summary": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sequence_item"
+      }
+    },
+    "supporting_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/supporting_event"
+      },
+      "default": []
+    },
+    "evidence_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_source"
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "sequence_item": {
+      "type": "object",
+      "required": [
+        "sequence_id",
+        "order",
+        "title",
+        "summary"
+      ],
+      "properties": {
+        "sequence_id": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "date_range": {
+          "$ref": "#/$defs/date_range"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "case_relevance": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "supporting_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "supporting_event": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "sequence_id",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "sequence_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "date": {
+          "$ref": "#/$defs/date_range"
+        },
+        "description": {
+          "type": "string"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence_source": {
+      "type": "object",
+      "required": [
+        "source_id"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "date_range": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "month",
+            "month_range",
+            "relative",
+            "unknown"
+          ]
+        },
+        "start": {
+          "type": ["string", "null"]
+        },
+        "end": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

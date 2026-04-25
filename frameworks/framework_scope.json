@@ -1,0 +1,45 @@
+{
+  "$schema": "https://example.org/schemas/requirements/framework-source-artefacts.v1.0.0.schema.json",
+  "framework_source_artefacts": {
+    "version": "1.0.0",
+    "framework_scope_description": "This register defines the core regulatory framework governing NHS obligations and patient rights in England. It includes foundational patient rights, statutory complaints handling requirements, and legally enforceable regulations relating to clinical safety, care quality, governance, and transparency. The scope is intentionally limited to obligations directly applicable to NHS providers and patient entitlements, excluding supporting frameworks such as data protection and freedom of information which are maintained separately.",
+    "artefacts": [
+      {
+        "id": "NHS_CONSTITUTION_ENGLAND",
+        "name": "NHS Constitution",
+        "full_title": "The NHS Constitution for England",
+        "issuer": "Department of Health and Social Care",
+        "jurisdiction": "England",
+        "document_type": "Policy Framework",
+        "version": "July 2015 (updated 2021)",
+        "is_current": true,
+        "pdf_uri": "https://www.gov.uk/government/publications/the-nhs-constitution-for-england",
+        "status": "active"
+      },
+      {
+        "id": "NHS_COMPLAINTS_REGULATIONS_2009",
+        "name": "NHS Complaints Regulations 2009",
+        "full_title": "The Local Authority Social Services and National Health Service Complaints (England) Regulations 2009",
+        "issuer": "UK Government",
+        "jurisdiction": "England",
+        "document_type": "Statutory Instrument",
+        "version": "2009",
+        "is_current": true,
+        "pdf_uri": "https://www.legislation.gov.uk/uksi/2009/309/contents/made",
+        "status": "active"
+      },
+      {
+        "id": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+        "name": "Regulated Activities Regulations 2014",
+        "full_title": "The Health and Social Care Act 2008 (Regulated Activities) Regulations 2014",
+        "issuer": "UK Government",
+        "jurisdiction": "England",
+        "document_type": "Statutory Instrument",
+        "version": "2014",
+        "is_current": true,
+        "pdf_uri": "https://www.legislation.gov.uk/uksi/2014/2936/contents/made",
+        "status": "active"
+      }
+    ]
+  }
+}

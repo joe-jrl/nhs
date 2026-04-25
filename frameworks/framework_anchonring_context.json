@@ -1,0 +1,83 @@
+{
+  "context_id": "frameworks_anchoring_context",
+  "context_version": "1.0.0",
+  "context_name": "Frameworks Anchoring Context",
+  "context_type": "guidance",
+  "purpose": "Provide interpretive guidance for how capabilities and requirements are mapped across the in-scope patient-care frameworks so that requirement definitions remain legally traceable, structurally consistent, and usable for case support.",
+  "scope": {
+    "applies_to": [
+      "mapping between the NHS Constitution for England and the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014",
+      "capability definition in the unified requirements capability model",
+      "high-level requirement definition in the unified requirements capability model",
+      "derivation of enforceable patient-care rights and obligations from source frameworks"
+    ],
+    "excludes": [
+      "complaints procedure modelling",
+      "freedom of information and data protection requirement mapping",
+      "field-level schema definition",
+      "heuristic confidence scoring standards outside explicit mapping metadata",
+      "detailed procedural workflow design for complaint escalation"
+    ]
+  },
+  "principles": [
+    "Use the NHS Constitution for England as the dominant structural and language anchor for patient-care rights because it expresses the rights-oriented framing most suitable for capability naming and high-level requirement wording.",
+    "Treat the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014 as the primary source of enforceable operational depth for patient-care obligations.",
+    "Define capabilities at a stable thematic level that can accommodate multiple source-framework inputs without collapsing distinct legal instruments into a single synthetic rule source.",
+    "Define high-level requirements at an enforceable but framework-neutral level so they can support direct case analysis while preserving source traceability.",
+    "Preserve legal fidelity by mapping each obligation back to its originating framework and reference rather than treating consolidated wording as an independent authority.",
+    "Prefer direct mappings where source text clearly supports the requirement, and use derived mappings only where the requirement is a justified synthesis of the source framework's operational effect.",
+    "Use supporting mappings from the NHS Constitution where the Constitution expresses the patient-facing right or entitlement but the enforceable operational duty is carried by regulation.",
+    "Keep capability and requirement names durable, human-readable, and suitable for repeated reuse across related patient-care cases."
+  ],
+  "constraints": [
+    "Do not treat consolidated capability or requirement statements as replacing the source legal instruments.",
+    "Do not merge complaints-handling requirements into this patient-care anchoring context.",
+    "Do not derive patient-care obligations from frameworks that are outside the declared scope.",
+    "Do not create a mapping without an explicit framework reference and requirement statement.",
+    "Do not classify a mapping as direct unless the source framework clearly states the obligation or right.",
+    "Do not use the NHS Constitution as the sole basis for claiming an operational care duty when the enforceable obligation is carried by regulation.",
+    "Do not allow thematic consolidation to erase meaningful differences between safety, governance, transparency, and involvement obligations.",
+    "Do not invent detailed requirement decomposition where the source support is not clear."
+  ],
+  "anchor_framework": {
+    "id": "NHS_CONSTITUTION_ENGLAND",
+    "name": "NHS Constitution for England",
+    "anchoring_role": "dominant_structural_and_language_anchor",
+    "anchoring_rationale": "The NHS Constitution provides the most suitable patient-rights-oriented framing for naming capabilities and high-level requirements because it expresses entitlements and care expectations in a durable, human-readable form."
+  },
+  "framework_roles": [
+    {
+      "id": "NHS_CONSTITUTION_ENGLAND",
+      "role": "dominant_structural_and_language_anchor",
+      "mapping_effect": "Provides the primary thematic structure and patient-rights language used to define capabilities and high-level requirement wording."
+    },
+    {
+      "id": "HSCA_2008_REGULATED_ACTIVITIES_2014",
+      "role": "regulatory_depth_input",
+      "mapping_effect": "Provides the enforceable operational obligations used to sharpen, validate, and evidence the capability and high-level requirement definitions."
+    }
+  ],
+  "mapping_method": {
+    "capability_definition_rule": "Define each capability from the patient-rights theme expressed by the anchor framework, using a stable thematic label that can absorb one or more source mappings.",
+    "high_level_requirement_definition_rule": "Define each high-level requirement as a concise enforceable patient-care right or provider obligation supported by one or more mapped source requirements.",
+    "detailed_requirement_definition_rule": "Use detailed requirements only where a high-level requirement needs meaningful decomposition into distinct enforceable sub-obligations with clear source support."
+  },
+  "snapping_rules": [
+    "Snap source material to capability first by identifying the dominant patient-care theme expressed in the source.",
+    "Snap source material to a high-level requirement second by expressing the enforceable right or obligation implied or stated by that theme.",
+    "Where both frameworks address the same theme, use the NHS Constitution to shape the patient-facing wording and the regulation to supply operational specificity.",
+    "Where only the regulation supplies the obligation, define the requirement from the regulation and use Constitution alignment only if a clearly related patient-rights theme exists.",
+    "Where a governance or coordination obligation is not stated as a single explicit patient right in the Constitution, allow a derived requirement if Regulation 17 or another in-scope provision clearly supports the operational obligation.",
+    "Retain separate mappings for each contributing framework even when they support the same consolidated requirement."
+  ],
+  "consolidation_posture": {
+    "model": "independent_instruments_with_thematic_anchoring",
+    "summary": "Source frameworks remain independent authorities. The unified model provides a thematic and rights-oriented presentation layer for capabilities and requirements, but all legal traceability remains attached to explicit mappings.",
+    "effect_on_requirements": "Capabilities and high-level requirements may be expressed in consolidated neutral language, but enforceability is always evidenced through the mapped source references."
+  },
+  "classification_guidance": {
+    "direct": "Use when the source framework explicitly states the right or obligation reflected in the requirement.",
+    "supporting": "Use when the source framework clearly supports the requirement's theme or rights framing but does not itself carry the full operational obligation.",
+    "derived": "Use when the requirement is a justified synthesis drawn from the operational effect of the source framework and should remain reviewable as an inference rather than a verbatim requirement."
+  }
+}

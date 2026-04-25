@@ -1,0 +1,255 @@
+{
+  "data_dictionary_id": "patient_case_history_data_dictionary",
+  "schema": "patient-case-history.v0.2",
+  "purpose": "Defines the fields used to capture a patient case history as a narrative-first, sequence-based timeline that can support letter drafting, later evidence enrichment, and downstream analysis.",
+  "fields": [
+    {
+      "path": "case_history_id",
+      "type": "string",
+      "required": true,
+      "description": "Unique identifier for the case history document.",
+      "example": "anna_neurovascular_case_history"
+    },
+    {
+      "path": "version",
+      "type": "string",
+      "required": false,
+      "description": "Version of the case history document or schema being used.",
+      "example": "0.2"
+    },
+    {
+      "path": "case_title",
+      "type": "string",
+      "required": false,
+      "description": "Short human-readable title for the case.",
+      "example": "Neurological episodes, vascular findings, and unresolved care pathway"
+    },
+    {
+      "path": "patient",
+      "type": "object",
+      "required": false,
+      "description": "Basic patient reference information. Should avoid unnecessary sensitive identifiers unless required."
+    },
+    {
+      "path": "patient.display_name",
+      "type": "string",
+      "required": false,
+      "description": "Name or display label used for the patient in the case history.",
+      "example": "Anna"
+    },
+    {
+      "path": "patient.patient_reference",
+      "type": "string",
+      "required": false,
+      "description": "Internal reference for the patient, avoiding direct identifiers where possible.",
+      "example": "patient_001"
+    },
+    {
+      "path": "case_summary",
+      "type": "string",
+      "required": false,
+      "description": "Concise summary of the overall case position, intended to orient the reader before the sequence timeline.",
+      "example": "Anna experienced acute neurological episodes initially treated as suspected TIA, followed by unresolved NHS care and later private vascular assessment identifying a preventative management pathway."
+    },
+    {
+      "path": "sequence",
+      "type": "array",
+      "required": true,
+      "description": "Ordered macro-level case history sequence. Each item represents a narrative phase rather than necessarily a single clinical event."
+    },
+    {
+      "path": "sequence[].sequence_id",
+      "type": "string",
+      "required": true,
+      "description": "Unique identifier for the sequence item.",
+      "example": "seq_001"
+    },
+    {
+      "path": "sequence[].order",
+      "type": "integer",
+      "required": true,
+      "description": "Order of the sequence item in the case chronology.",
+      "example": 1
+    },
+    {
+      "path": "sequence[].title",
+      "type": "string",
+      "required": true,
+      "description": "Short title describing the narrative phase.",
+      "example": "Initial neurological episodes and emerging risk context"
+    },
+    {
+      "path": "sequence[].date_range",
+      "type": "object",
+      "required": false,
+      "description": "Flexible date representation for the sequence item. Supports exact, approximate, relative, month, month range, or unknown dating."
+    },
+    {
+      "path": "sequence[].date_range.precision",
+      "type": "string",
+      "required": false,
+      "allowed_values": [
+        "exact",
+        "approximate",
+        "month",
+        "month_range",
+        "relative",
+        "unknown"
+      ],
+      "description": "Indicates the level of certainty or granularity of the date range.",
+      "example": "month_range"
+    },
+    {
+      "path": "sequence[].date_range.start",
+      "type": "string|null",
+      "required": false,
+      "description": "Start date, month, or relative starting point for the sequence item.",
+      "example": "2025-09"
+    },
+    {
+      "path": "sequence[].date_range.end",
+      "type": "string|null",
+      "required": false,
+      "description": "End date, month, or relative ending point for the sequence item.",
+      "example": "2025-10"
+    },
+    {
+      "path": "sequence[].summary",
+      "type": "string",
+      "required": true,
+      "description": "Narrative summary of what happened during this sequence phase.",
+      "example": "Anna experienced multiple acute neurological episodes leading to emergency calls and suspected TIA."
+    },
+    {
+      "path": "sequence[].case_relevance",
+      "type": "string",
+      "required": false,
+      "description": "Explains why this sequence item matters to the overall case narrative.",
+      "example": "Establishes initial symptoms, suspected TIA context, and early vascular risk indicators."
+    },
+    {
+      "path": "sequence[].outcome",
+      "type": "string",
+      "required": false,
+      "description": "Outcome or endpoint of the sequence phase.",
+      "example": "Referred into NHS TIA pathway."
+    },
+    {
+      "path": "sequence[].notes",
+      "type": "array<string>",
+      "required": false,
+      "description": "Simple high-level supporting facts, observations, or context notes. These are intentionally lightweight and human-readable.",
+      "example": [
+        "Carotid webs were noted but not investigated further.",
+        "Symptoms included speech impairment, cognitive difficulty, balance issues, and weakness."
+      ]
+    },
+    {
+      "path": "sequence[].supporting_event_ids",
+      "type": "array<string>",
+      "required": false,
+      "description": "Optional references to more detailed supporting events, if later added.",
+      "example": [
+        "evt_001",
+        "evt_002"
+      ]
+    },
+    {
+      "path": "supporting_events",
+      "type": "array",
+      "required": false,
+      "description": "Optional lower-level atomic events, such as individual appointments, scans, discharge letters, reports, or medication events. May be added later if greater evidential detail is needed."
+    },
+    {
+      "path": "supporting_events[].event_id",
+      "type": "string",
+      "required": true,
+      "description": "Unique identifier for a supporting event.",
+      "example": "evt_001"
+    },
+    {
+      "path": "supporting_events[].sequence_id",
+      "type": "string",
+      "required": true,
+      "description": "Identifier of the sequence item this supporting event relates to.",
+      "example": "seq_002"
+    },
+    {
+      "path": "supporting_events[].type",
+      "type": "string",
+      "required": true,
+      "description": "Type or category of supporting event. Kept flexible to avoid over-constraining evidence capture.",
+      "example": "scan_report"
+    },
+    {
+      "path": "supporting_events[].date",
+      "type": "object",
+      "required": false,
+      "description": "Flexible date representation for the supporting event, using the same structure as sequence date_range."
+    },
+    {
+      "path": "supporting_events[].description",
+      "type": "string",
+      "required": true,
+      "description": "Plain-language description of the supporting event.",
+      "example": "CT angiogram report noted suspected carotid webs."
+    },
+    {
+      "path": "supporting_events[].source_ids",
+      "type": "array<string>",
+      "required": false,
+      "description": "Optional references to evidence sources supporting the event.",
+      "example": [
+        "src_001"
+      ]
+    },
+    {
+      "path": "evidence_sources",
+      "type": "array",
+      "required": false,
+      "description": "Optional source catalogue for reports, letters, scan results, consultation notes, or other evidence."
+    },
+    {
+      "path": "evidence_sources[].source_id",
+      "type": "string",
+      "required": true,
+      "description": "Unique identifier for an evidence source.",
+      "example": "src_001"
+    },
+    {
+      "path": "evidence_sources[].type",
+      "type": "string",
+      "required": false,
+      "description": "Type of evidence source.",
+      "example": "clinical_report"
+    },
+    {
+      "path": "evidence_sources[].title",
+      "type": "string",
+      "required": false,
+      "description": "Human-readable title of the source.",
+      "example": "TIA Clinic Report"
+    },
+    {
+      "path": "evidence_sources[].date",
+      "type": "string",
+      "required": false,
+      "description": "Date associated with the source, if known.",
+      "example": "2026-04"
+    },
+    {
+      "path": "evidence_sources[].excerpt",
+      "type": "string",
+      "required": false,
+      "description": "Short relevant extract or summary from the source.",
+      "example": "Report records FND and stress/anxiety as contributing factors."
+    }
+  ],
+  "design_notes": [
+    "The schema is narrative-first rather than evidence-first.",
+    "Sequence items represent coarse-grained case phases, not necessarily individual events.",
+    "The notes array is deliberately simple and should remain easy to read and validate.",
+    "Supporting events and evidence sources are optional enrichment layers.",
+    "Mappings to patient rights, regulatory duties, complaints, or campaign areas should be handled downstream and should reference this case history rather than being embedded directly into it."
+  ]
+}
